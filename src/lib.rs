@@ -1,4 +1,7 @@
-use std::fmt::{Debug, Display};
+use std::{
+    fmt::{Debug, Display},
+    hash::Hash,
+};
 
 use uuid::Version;
 
@@ -11,7 +14,9 @@ pub use uuid::Uuid;
 ///
 /// Feel free to use [`wrapper!`] to generate a UUID wrapper implementing this
 /// trait.
-pub trait UuidLike: Clone + Copy + Debug + Display + Send + Sync + 'static {
+pub trait UuidLike:
+    Clone + Copy + Debug + Display + PartialEq + Eq + PartialOrd + Ord + Hash + Send + Sync + 'static
+{
     /// Generates a new random UUID-like value.
     fn random() -> Self;
 
